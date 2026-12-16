@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "f1-quant-signal"
+version = "0.1.0"
+description = "Statistically-rigorous probabilistic forecasting for Formula 1 — pairwise teammate H2H + full-grid finishing-order, walk-forward validated, calibration-checked, with backtested betting edge."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Chaitanya Mahawar", email = "126695390+Chatty-Beep@users.noreply.github.com" }
+]
+keywords = ["formula1", "f1", "sports-prediction", "pairwise-ranking", "elo", "plackett-luce", "calibration", "kelly-betting"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+dependencies = [
+    "fastf1>=3.8,<4.0",
+    "pandas>=2.3,<3.0",
+    "numpy>=2.0,<3.0",
+    "scipy>=1.15,<2.0",
+    "scikit-learn>=1.6,<2.0",
+    "matplotlib>=3.8",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+dashboard = [
+    "streamlit>=1.30",
+    "altair>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/chaitanya-mahawar/F1-Quant-signal"
+Methodology = "https://github.com/chaitanya-mahawar/F1-Quant-signal/blob/main/RESULTS.md"
+Roadmap = "https://github.com/chaitanya-mahawar/F1-Quant-signal/blob/main/PLAN_SHIP_IN_4_WEEKS.md"
+
+[project.scripts]
+f1q-forecast = "src.cli:forecast_main"
+f1q-predict-next = "src.cli:predict_next_main"
+f1q-oos-2025 = "src.cli:oos_2025_main"
+f1q-kelly = "src.cli:kelly_main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+exclude = ["data*", "notebooks*", "scripts*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

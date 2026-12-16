@@ -1,0 +1,33 @@
+﻿# --- data: large (56 GB incl. FastF1 cache) and regenerable via the pipeline ---
+data/
+logs/
+validate_out.txt
+
+# --- environments / build / caches ---
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+
+# --- unrelated side projects living in this folder ---
+balatro_solver/
+tsa_project/
+arithmetic-mania-solver.user.js
+
+# --- research records: keep pre-registrations, reviews, specs and verifiers; drop working notes ---
+research/bin/*
+!research/bin/verify_rebuild_all.py
+!research/bin/verify_r14_rebuild.py
+
+# --- withdrawn betting material (Kelly/ROI claims withdrawn 2026-12-05) and internal prompts/plans ---
+LIVE_BETTING_WORKFLOW.md
+*_BETTING_REPORT.md
+SPRINT_PLAN_RECAP.md
+PLAN_SHIP_IN_4_WEEKS.md
+RESEARCH_PROMPT.md
+
+# --- secrets, just in case ---
+.env
+*.env
